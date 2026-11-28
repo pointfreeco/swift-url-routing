@@ -46,7 +46,7 @@ public struct Route<Parsers: Parser>: Parser where Parsers.Input == URLRequestDa
   @inlinable
   public init<C: Conversion, P: Parser>(
     _ conversion: C,
-    @ParserBuilder<URLRequestData> with parsers: () -> P
+    @_OutputParserBuilder<URLRequestData, C.Input> with parsers: () -> P
   )
   where
     P.Input == URLRequestData,

@@ -3,7 +3,7 @@
 /// Used to require a particular host at a particular endpoint.
 ///
 /// ```swift
-/// Route(.case(SiteRoute.custom)) {
+/// Route(.case(\.custom)) {
 ///   Host("custom")  // Only routes scheme://custom requests
 ///   ...
 /// }

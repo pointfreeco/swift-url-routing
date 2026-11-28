@@ -1,3 +1,4 @@
+import CasePaths
 import Foundation
 import OrderedCollections
 import Parsing
@@ -170,12 +171,8 @@ struct URLRoutingTests {
     #expect(throws: (any Error).self) { try p3.parse(&request) }
     #expect(try p3.print() == URLRequestData(fragment: "section1"))
 
-    enum AppRoute: Equatable {
-      case privacyPolicy(section: String)
-    }
-
     // routing example
-    let r = Route(.case(AppRoute.privacyPolicy(section:))) {
+    let r: some Router<FragmentRoute> = Route(.case(\.privacyPolicy)) {
       Path {
         "legal"
         "privacy"
@@ -184,7 +181,7 @@ struct URLRoutingTests {
     }
 
     request = try #require(URLRequestData(string: "/legal/privacy#faq"))
-    #expect(try r.parse(&request) == AppRoute.privacyPolicy(section: "faq"))
+    #expect(try r.parse(&request) == FragmentRoute.privacyPolicy(section: "faq"))
     #expect(
       try r.print(.privacyPolicy(section: "faq"))
         == URLRequestData(path: "/legal/privacy", fragment: "faq")
@@ -261,4 +258,9 @@ struct URLRoutingTests {
         )?.url?.absoluteString
     )
   }
+}
+
+@CasePathable
+private enum FragmentRoute: Equatable {
+  case privacyPolicy(section: String)
 }

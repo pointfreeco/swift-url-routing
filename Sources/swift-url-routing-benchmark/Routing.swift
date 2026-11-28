@@ -1,4 +1,5 @@
 import Benchmark
+import CasePaths
 import Foundation
 import OrderedCollections
 import URLRouting
@@ -13,72 +14,50 @@ import URLRouting
 let routingSuite = BenchmarkSuite(name: "Routing") { suite in
   if #available(macOS 10.13, *) {
     #if compiler(>=5.5)
-      enum AppRoute: Equatable {
-        case home
-        case contactUs
-        case episodes(EpisodesRoute)
-      }
-      enum EpisodesRoute: Equatable {
-        case index
-        case episode(id: Int, route: EpisodeRoute)
-      }
-      enum EpisodeRoute: Equatable {
-        case show
-        case comments(CommentsRoute)
-      }
-      enum CommentsRoute: Equatable {
-        case post(Comment)
-        case show(count: Int)
-      }
-      struct Comment: Codable, Equatable {
-        let commenter: String
-        let message: String
-      }
-
       let encoder = JSONEncoder()
       encoder.outputFormatting = .sortedKeys
 
-      let commentsRouter = OneOf {
-        Route(.case(CommentsRoute.post)) {
+      let commentsRouter: some Router<CommentsRoute> = OneOf {
+        Route(.case(\.post)) {
           Method.post
           Body(.json(Comment.self, encoder: encoder))
         }
 
-        Route(.case(CommentsRoute.show)) {
+        Route(.case(\.show)) {
           Query {
             Field("count", default: 10) { Digits() }
           }
         }
       }
 
-      let episodeRouter = OneOf {
+      let episodeRouter: some Router<EpisodeRoute> = OneOf {
         Route(EpisodeRoute.show)
 
-        Route(.case(EpisodeRoute.comments)) {
+        Route(.case(\.comments)) {
           Path { From(.utf8) { "comments".utf8 } }
 
           commentsRouter
         }
       }
 
-      let episodesRouter = OneOf {
+      let episodesRouter: some Router<EpisodesRoute> = OneOf {
         Route(EpisodesRoute.index)
 
-        Route(.case(EpisodesRoute.episode)) {
+        Route(.case(\.episode)) {
           Path { Digits() }
 
           episodeRouter
         }
       }
 
-      let router = OneOf {
+      let router: some Router<AppRoute> = OneOf {
         Route(AppRoute.home)
 
         Route(AppRoute.contactUs) {
           Path { From(.utf8) { "contact-us".utf8 } }
         }
 
-        Route(.case(AppRoute.episodes)) {
+        Route(.case(\.episodes)) {
           Path { From(.utf8) { "episodes".utf8 } }
 
           episodesRouter
@@ -121,4 +100,30 @@ let routingSuite = BenchmarkSuite(name: "Routing") { suite in
       }
     #endif
   }
+}
+
+@CasePathable
+private enum AppRoute: Equatable {
+  case home
+  case contactUs
+  case episodes(EpisodesRoute)
+}
+@CasePathable
+private enum EpisodesRoute: Equatable {
+  case index
+  case episode(id: Int, route: EpisodeRoute)
+}
+@CasePathable
+private enum EpisodeRoute: Equatable {
+  case show
+  case comments(CommentsRoute)
+}
+@CasePathable
+private enum CommentsRoute: Equatable {
+  case post(Comment)
+  case show(count: Int)
+}
+private struct Comment: Codable, Equatable {
+  let commenter: String
+  let message: String
 }

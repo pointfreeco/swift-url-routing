@@ -3,7 +3,7 @@
 /// Used to require a particular method at a particular endpoint.
 ///
 /// ```swift
-/// Route(.case(SiteRoute.login)) {
+/// Route(.case(\.login)) {
 ///   Method.post  // Only route POST requests
 ///   ...
 /// }

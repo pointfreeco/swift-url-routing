@@ -3,7 +3,7 @@
 /// Used to require a particular scheme at a particular endpoint.
 ///
 /// ```swift
-/// Route(.case(SiteRoute.custom)) {
+/// Route(.case(\.custom)) {
 ///   Scheme("custom")  // Only route custom:// requests
 ///   ...
 /// }
