@@ -1,5 +1,5 @@
 {
-  "originHash" : "fefbddca0e3845bc508344f2ecb80bbb60e9df6e8b5df8761b2d95f24266a849",
+  "originHash" : "e04901fd911b9952d469bc96ce4557f7375af377f88b9f63224bc4b9d3be7a9c",
   "pins" : [
     {
       "identity" : "swift-argument-parser",
@@ -24,8 +24,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-case-paths",
       "state" : {
-        "branch" : "unlabeled-values",
-        "revision" : "b0f4e7316d70b8287846d6a9d8c347e603624305"
+        "branch" : "protocol-case-paths",
+        "revision" : "77c36c411b4471ff7ab45682d4970009ae7118a0"
       }
     },
     {
@@ -69,8 +69,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/pointfreeco/swift-parsing",
       "state" : {
-        "branch" : "output-parser-builder-unlabeled-values",
-        "revision" : "8b67e6cf0117e64f6fb474a5c31ae7101c9e2c18"
+        "branch" : "unlabeled-values",
+        "revision" : "0b238f230210721c2eb0a791302c2f475dedb504"
       }
     },
     {
